@@ -1,0 +1,157 @@
+
+<!doctype html><html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VIDA – Etapa de Equipo</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#d1b58a">
+<style>
+:root{--fs:18px;--paper:#fffaf1;--ink:#2b2116}
+*{box-sizing:border-box} html,body{height:100%} body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial;background:#f4ead6;color:var(--ink)}
+.header{position:sticky;top:0;background:#f4ead6E6;backdrop-filter:blur(6px);padding:10px 12px;display:flex;gap:10px;align-items:center;z-index:5}
+.header .spacer{flex:1} .header .btn{border:none;background:#e8d7ba;padding:6px 10px;border-radius:10px;cursor:pointer}
+.navbar{position:fixed;bottom:0;left:0;right:0;background:#f4ead6;border-top:1px solid #e1d3be;display:flex;z-index:6}
+.navbar button{flex:1;padding:12px;background:none;border:none;font-weight:600;color:#5a4630;cursor:pointer}
+main{padding-bottom:64px}
+#home .cover{width:100%;height:100vh;background:url('./assets/cover.png') center/cover no-repeat;display:flex;align-items:end}
+#home .cover .cta{width:100%;display:flex;justify-content:center;padding:20px}
+.cta .pill{background:#2e2e2eCC;color:#fff;border:none;padding:12px 16px;border-radius:999px;cursor:pointer}
+.wrap{max-width:980px;margin:16px auto;padding:0 12px}
+.page{background:var(--paper);border-radius:16px;box-shadow:0 10px 30px #0002;padding:22px;margin:16px 0;font-size:var(--fs);line-height:1.7;transform-origin:left;transition:transform .5s,box-shadow .5s}
+.page.turn{transform:rotateY(-10deg);box-shadow:0 12px 36px #0003} .page h2{margin-top:0;font-size:calc(var(--fs)*1.2)}
+.content p,.content li{font-size:var(--fs)} .toolbar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:8px 0}
+.tool{border:1px solid #e0d2bb;background:#fff;padding:6px 10px;border-radius:8px;cursor:pointer} .small{font-size:.9em;color:#6b5a45}
+.notearea{width:100%;min-height:120px;border:1px solid #e0d2bb;border-radius:10px;padding:10px;background:#fff}
+.hl-yellow{background:linear-gradient(transparent 60%,#fff59a 60%)} .hl-blue{background:linear-gradient(transparent 60%,#a7d8ff 60%)} .hl-pink{background:linear-gradient(transparent 60%,#ffb3c7 60%)}
+.hidden{display:none} .about{text-align:center;padding:20px} .about img{max-width:180px;display:block;margin:10px auto}
+.toc .card{background:#fff; border:1px solid #eadfcf; border-radius:14px; padding:14px; margin:10px 0; box-shadow:0 4px 12px #0001}
+</style>
+</head><body>
+<header class="header">
+  <strong>VIDA – Etapa de Equipo</strong>
+  <div class="spacer"></div>
+  <button class="btn" id="decF">A−</button>
+  <button class="btn" id="incF">A+</button>
+</header>
+<main>
+  <section id="home">
+    <div class="cover">
+      <div class="cta"><button class="pill" onclick="go('toc')">Comenzar</button></div>
+    </div>
+  </section>
+  <section id="toc" class="hidden">
+    <div class="wrap toc"><h2>Índice – VIDA (4 semanas)</h2><div id="toc-list"></div></div>
+  </section>
+  <section id="read" class="hidden">
+    <div class="wrap">
+      <article id="page" class="page"></article>
+      <div class="toolbar">
+        <button class="tool" onclick="prev()">◀ Anterior</button>
+        <button class="tool" onclick="next()">Siguiente ▶</button>
+        <button class="tool" onclick="highlight('hl-yellow')">Resaltar amarillo</button>
+        <button class="tool" onclick="highlight('hl-blue')">Resaltar azul</button>
+        <button class="tool" onclick="highlight('hl-pink')">Resaltar rosa</button>
+        <span id="pageinfo" class="small"></span>
+      </div>
+      <h4>Mis notas de esta página</h4>
+      <textarea id="note" class="notearea" placeholder="Escribe aquí..."></textarea>
+    </div>
+  </section>
+  <section id="notes" class="hidden"><div class="wrap"><h2>Mis notas</h2><div id="notes-list"></div></div></section>
+  <section id="about" class="hidden">
+    <div class="wrap about">
+      <img src="./assets/logo-uvas.png" alt="Iglesia (principal)"><p><strong>Logo principal (Iglesia)</strong></p>
+      <img src="./assets/logo-tinta-verde.jpg" alt="Tinta Verde Editores"><p class="small">Productor: Tinta Verde Editores</p>
+      <button class="tool" onclick="go('home')">Volver</button>
+    </div>
+  </section>
+</main>
+<nav class="navbar">
+  <button onclick="go('home')">Inicio</button>
+  <button onclick="go('toc')">Índice</button>
+  <button onclick="go('read',0)">Lecciones</button>
+  <button onclick="go('notes')">Mis notas</button>
+  <button onclick="go('about')">Acerca de</button>
+</nav>
+<script>
+const LESSONS = [{"title": "Semana 1", "html": "<section class='lesson'>..."}, {"title": "Semana 2", "html": "<section class='lesson'><h2>Semana 2: INTERCEDER JUNTO A CRISTO</h2><div class='content'><p>Contenido completo.</p></div></section>"}, {"title": "Semana 3", "html": "<section class='lesson'><h2>Semana 3: DAR — El Amor que se Entrega</h2><div class='content'><p>Contenido completo.</p></div></section>"}, {"title": "Semana 4", "html": "<section class='lesson'><h2>Semana 4: ACEPTAR — Acompañar nuevos comienzos en Cristo</h2><div class='content'><p>Contenido completo.</p></div></section>"}];
+let idx=0;
+const $=s=>document.querySelector(s);
+const pageEl=$("#page"), noteEl=$("#note"), infoEl=$("#pageinfo");
+
+function hideAll(){ ["home","toc","read","notes","about"].forEach(id=>$("#"+id).classList.add("hidden")); }
+function go(route,i){
+  hideAll();
+  if(route==="home"){ location.hash="#home"; $("#home").classList.remove("hidden"); return; }
+  if(route==="toc"){ location.hash="#toc"; $("#toc").classList.remove("hidden"); renderTOC(); return; }
+  if(route==="notes"){ location.hash="#notes"; $("#notes").classList.remove("hidden"); renderNotes(); return; }
+  if(route==="about"){ location.hash="#about"; $("#about").classList.remove("hidden"); return; }
+  if(route==="read"){ location.hash="#read"; $("#read").classList.remove("hidden"); if(typeof i==='number') idx=i; render(); return; }
+}
+
+function renderTOC(){
+  const div=$("#toc-list");
+  div.innerHTML = LESSONS.map((L,i)=>`<div class="card"><strong>${L.title}</strong><div class="toolbar"><button class="tool" onclick="go('read',${i})">Abrir</button></div></div>`).join("");
+}
+
+function render(){
+  const L=LESSONS[idx];
+  pageEl.classList.add("turn");
+  setTimeout(()=>{ pageEl.innerHTML=L.html; pageEl.classList.remove("turn"); },90);
+  infoEl.textContent="Página "+(idx+1)+" de "+LESSONS.length;
+  noteEl.value=localStorage.getItem("vida_note_"+idx)||"";
+}
+
+function next(){ if(idx<LESSONS.length-1){ idx++; render(); } }
+function prev(){ if(idx>0){ idx--; render(); } }
+
+noteEl.addEventListener("input", ()=>{
+  localStorage.setItem("vida_note_"+idx, noteEl.value);
+  buildNotesIndex();
+});
+
+function buildNotesIndex(){
+  const list=[];
+  for(let i=0;i<LESSONS.length;i++){
+    const v=localStorage.getItem("vida_note_"+i);
+    if(v && v.trim()) list.push({i,v});
+  }
+  localStorage.setItem("vida_notes_index", JSON.stringify(list));
+}
+
+function renderNotes(){
+  buildNotesIndex();
+  const list=JSON.parse(localStorage.getItem("vida_notes_index")||"[]");
+  $("#notes-list").innerHTML = list.length ? list.map(n=>`<article class='page'><h3>${LESSONS[n.i].title}</h3><p>${(n.v||"").replace(/\n/g,"<br>")}</p><div class='toolbar'><button class='tool' onclick='go("read",${n.i})'>Ir a la página</button></div></article>`).join("") : "<p class='small'>Aún no tienes notas.</p>";
+}
+
+function highlight(cls){
+  const sel=window.getSelection();
+  if(!sel||sel.isCollapsed) return;
+  const range=sel.getRangeAt(0);
+  const span=document.createElement("span"); span.className=cls;
+  try{ range.surroundContents(span); } catch(e){ const frag=range.extractContents(); span.appendChild(frag); range.insertNode(span); }
+  sel.removeAllRanges();
+}
+
+document.getElementById('incF').onclick=()=>{
+  const v=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fs'))||18;
+  document.documentElement.style.setProperty('--fs',(v+2)+'px');
+};
+document.getElementById('decF').onclick=()=>{
+  const v=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fs'))||18;
+  document.documentElement.style.setProperty('--fs',Math.max(14,v-2)+'px');
+};
+
+window.addEventListener("hashchange",()=>{
+  const h=location.hash.replace("#","");
+  if(h==="notes") go("notes");
+  else if(h==="about") go("about");
+  else if(h==="toc") go("toc");
+  else if(h==="read") go("read",idx||0);
+  else go("home");
+});
+
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('./sw.js').catch(()=>{}); }
+go("home");
+</script>
+</body></html>
